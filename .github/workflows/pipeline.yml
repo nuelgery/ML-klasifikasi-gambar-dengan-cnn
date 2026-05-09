@@ -1,0 +1,25 @@
+name: CNN CI/CD Pipeline
+
+# Pipeline akan berjalan otomatis setiap kali ada kode yang di-push
+on: [push] 
+
+jobs:
+  test-model:
+    runs-on: ubuntu-latest # Meminjam komputer gratis dari GitHub
+
+    steps:
+    - name: Mengambil kode dari repositori
+      uses: actions/checkout@v4
+
+    - name: Menyiapkan Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+
+    - name: Menginstal Library (TensorFlow & Pytest)
+      run: |
+        pip install -r requirements.txt
+
+    - name: Menjalankan Pengujian Model
+      run: |
+        pytest test_model.py
